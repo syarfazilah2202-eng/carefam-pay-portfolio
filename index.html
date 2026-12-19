@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CareFam Pay — a family e-wallet prototype with simulated AI scam protection and guardian controls." />
+  <title>CareFam Pay | Family Wallet & Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="CareFam Pay home">
+        <span class="brand-mark">C<span>+</span></span>
+        <span><strong>CareFam</strong><small>PAY</small></span>
+      </a>
+      <div class="family-chip"><span class="family-icon">⌂</span><span><b>The Abdullah Family</b><small>Family account</small></span><span class="online-dot"></span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#wallet"><span>▣</span> My wallet</a>
+        <a class="nav-link" href="#transactions"><span>↕</span> Transactions</a>
+        <a class="nav-link" href="#protection"><span>◈</span> Scam protection <i class="nav-count">2</i></a>
+        <a class="nav-link" href="#family"><span>♧</span> Family members</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">♡</div><b>Need a hand?</b><p>Our family support team is here to help.</p><a href="mailto:care@carefampay.demo">Contact support <span>↗</span></a></div>
+        <div class="profile-mini"><div class="avatar avatar-blue">NA</div><span><b>Nurul Abdullah</b><small>Guardian account</small></span><button class="more-btn" aria-label="Profile options">•••</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <b>Overview</b></div>
+        <div class="top-actions"><span class="secure-pill"><i></i> Protected session</span><button class="icon-btn" id="notificationBtn" aria-label="Notifications">♧<em></em></button><div class="top-avatar">NA</div></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow">SUNDAY, 20 DECEMBER 2026</p><h1>Good morning, Nurul <span>✦</span></h1><p class="muted">Your family's money, safer together.</p></div>
+        <div class="role-switch"><span>Viewing as</span><button class="role-btn selected" data-role="guardian">Guardian</button><button class="role-btn" data-role="member">Family member</button></div>
+      </section>
+
+      <section class="alert-banner" id="alertBanner">
+        <div class="alert-symbol">!</div><div class="alert-copy"><b>Stay one step ahead of scams</b><p>CareFam's protection demo is active. Review the flagged activity in your Guardian Control Hub.</p></div><a href="#protection">Review alerts <span>→</span></a><button class="dismiss" id="dismissBanner" aria-label="Dismiss alert">×</button>
+      </section>
+
+      <section class="stats-grid" id="wallet">
+        <article class="stat-card balance-card"><div class="stat-top"><span>Total family balance</span><span class="card-icon">▣</span></div><div class="balance-line"><h2 id="familyBalance">RM 2,850.50</h2><span class="trend positive">↗ 4.8%</span></div><p class="stat-foot">Across 3 linked family wallets</p><div class="balance-decoration"></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Monthly spending</span><span class="card-icon pale">↗</span></div><h2>RM 1,240.00</h2><p class="stat-foot"><span class="positive-text">Within family budget</span> · December</p><div class="mini-progress"><span style="width:62%"></span></div><div class="progress-meta"><span>RM 1,240 spent</span><b>RM 2,000 limit</b></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Protected transactions</span><span class="card-icon pale green">✓</span></div><h2 id="protectedCount">28</h2><p class="stat-foot">Reviewed by CareFam protection</p><div class="stat-bottom-note"><span class="tiny-check">✓</span> All normal activity is up to date</div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel spending-panel">
+          <div class="panel-heading"><div><h3>Family spending</h3><p class="muted small">A quick look at your monthly activity</p></div><select id="periodSelect" aria-label="Spending period"><option value="December">December 2026</option><option value="November">November 2026</option></select></div>
+          <div class="chart-summary"><div><strong id="chartTotal">RM 1,240.00</strong><span class="muted small">Total spent</span></div><span class="chart-legend"><i></i> Spending</span></div>
+          <div class="bar-chart" role="img" aria-label="Bar chart of weekly family spending"><div class="chart-y"><span>RM 500</span><span>RM 350</span><span>RM 200</span><span>RM 0</span></div><div class="chart-bars" id="chartBars"><div class="bar-group"><div class="bar" style="height:48%" title="RM 240"></div><small>Week 1</small></div><div class="bar-group"><div class="bar" style="height:76%" title="RM 380"></div><small>Week 2</small></div><div class="bar-group"><div class="bar" style="height:57%" title="RM 285"></div><small>Week 3</small></div><div class="bar-group"><div class="bar current" style="height:67%" title="RM 335"></div><small>Week 4</small></div></div></div>
+        </article>
+
+        <article class="panel family-panel" id="family">
+          <div class="panel-heading"><div><h3>Family accounts</h3><p class="muted small">Your connected loved ones</p></div><button class="text-button" id="manageFamily">Manage →</button></div>
+          <div class="member-list">
+            <div class="member-row"><div class="avatar avatar-peach">PA</div><div class="member-info"><b>Parent account</b><small>Senior mode · Active now</small></div><strong>RM 1,250.50</strong><span class="status-dot"></span></div>
+            <div class="member-row"><div class="avatar avatar-lilac">NA</div><div class="member-info"><b>Nurul</b><small>Guardian · You</small></div><strong>RM 1,200.00</strong><span class="status-dot"></span></div>
+            <div class="member-row"><div class="avatar avatar-mint">TA</div><div class="member-info"><b>Teen account</b><small>Teen mode · Active today</small></div><strong>RM 400.00</strong><span class="status-dot"></span></div>
+          </div>
+          <div class="family-footer"><span><i class="status-dot"></i> 3 accounts connected</span><span>Updated just now</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <article class="panel transactions-panel" id="transactions">
+          <div class="panel-heading"><div><h3>Recent transactions</h3><p class="muted small">Latest activity across your family</p></div><a class="text-button" href="#transactions" id="viewAll">View all →</a></div>
+          <div class="transaction-table"><div class="table-head"><span>TRANSACTION</span><span>DATE</span><span>STATUS</span><span class="align-right">AMOUNT</span></div>
+            <div class="transaction-row"><div class="transaction-name"><span class="merchant-icon food">☕</span><span><b>Daily Brew Cafe</b><small>Parent account · Food & drink</small></span></div><span class="date-cell">20 Dec, 10:42 AM</span><span><i class="tag success">Approved</i></span><b class="amount">− RM 18.50</b></div>
+            <div class="transaction-row"><div class="transaction-name"><span class="merchant-icon shop">▧</span><span><b>Grocery Mart</b><small>Nurul · Groceries</small></span></div><span class="date-cell">19 Dec, 6:20 PM</span><span><i class="tag success">Approved</i></span><b class="amount">− RM 86.00</b></div>
+            <div class="transaction-row"><div class="transaction-name"><span class="merchant-icon transport">↗</span><span><b>RideNow</b><small>Teen account · Transport</small></span></div><span class="date-cell">19 Dec, 3:15 PM</span><span><i class="tag success">Approved</i></span><b class="amount">− RM 12.00</b></div>
+            <div class="transaction-row"><div class="transaction-name"><span class="merchant-icon shield">⚑</span><span><b>Unknown recipient</b><small>Parent account · Transfer</small></span></div><span class="date-cell">18 Dec, 11:48 PM</span><span><i class="tag warning">Blocked</i></span><b class="amount danger-text">− RM 850.00</b></div>
+          </div>
+        </article>
+        <article class="panel protection-panel" id="protection">
+          <div class="panel-heading"><div><h3>Protection centre</h3><p class="muted small">Your family's safety overview</p></div><span class="live-label"><i></i> LIVE DEMO</span></div>
+          <div class="protection-score"><div class="shield-large">✓</div><div><b>You're protected</b><p class="muted small">Scam monitoring is switched on.</p></div><strong>98<span>/100</span></strong></div>
+          <div class="protection-metrics"><div><span class="metric-icon green-bg">✓</span><span><b>28</b><small>Safe transactions</small></span></div><div><span class="metric-icon red-bg">!</span><span><b id="blockedCount">2</b><small>Suspicious attempts</small></span></div></div>
+          <button class="primary-button full-button" id="runScan">Run security check <span>→</span></button>
+          <p class="demo-note">Prototype simulation · Not connected to a real bank</p>
+        </article>
+      </section>
+
+      <section class="guardian-section panel" id="guardianHub">
+        <div class="panel-heading"><div><p class="eyebrow">FAMILY SAFETY NETWORK</p><h3>Guardian Control Hub</h3><p class="muted small">Set spending boundaries and review unusual activity.</p></div><span class="guardian-badge">⌂ Guardian tools</span></div>
+        <div class="guardian-tools">
+          <div class="limit-card"><div class="tool-heading"><span class="tool-icon">◷</span><div><b>Daily spending limit</b><small>Parent account · Senior mode</small></div></div><div class="limit-value"><strong id="limitValue">RM 150</strong><span>per day</span></div><input type="range" min="50" max="500" step="10" value="150" id="limitSlider" aria-label="Daily spending limit"><div class="range-labels"><span>RM 50</span><span>RM 500</span></div><button class="outline-button" id="saveLimit">Save spending limit</button></div>
+          <div class="alert-list-card"><div class="tool-heading"><span class="tool-icon warning-icon">!</span><div><b>Alerts requiring attention</b><small>Simulated suspicious activity</small></div><span class="alert-number" id="alertNumber">2</span></div>
+            <div class="risk-alert"><div><b>Unusual late-night transfer</b><small>Parent account · Unknown recipient</small></div><span class="risk-high">High risk</span></div>
+            <div class="risk-alert"><div><b>New recipient detected</b><small>Teen account · First-time transfer</small></div><span class="risk-medium">Review</span></div>
+            <button class="outline-button" id="reviewAlerts">Review security alerts</button>
+          </div>
+          <div class="quick-action-card"><div class="tool-heading"><span class="tool-icon purple-icon">⌁</span><div><b>Quick family actions</b><small>Helpful controls in one place</small></div></div><button class="quick-action" id="freezeWallet"><span>Ⅱ</span><span><b>Freeze parent wallet</b><small>Temporarily pause outgoing payments</small></span><i id="freezeState">→</i></button><button class="quick-action" id="helpFamily"><span>♡</span><span><b>Family assistance</b><small>Open support options</small></span><i>→</i></button></div>
+        </div>
+      </section>
+
+      <footer class="footer"><a class="footer-brand" href="#overview">CareFam Pay</a><span>Safer payments. Stronger families.</span><span>© 2026 CareFam Pay · Academic prototype</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-symbol" id="modalSymbol">✓</div><h2 id="modalTitle">CareFam Pay</h2><p id="modalMessage">This is a prototype interaction.</p><div id="modalExtra"></div><button class="primary-button full-button" id="modalConfirm">Got it</button></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
